@@ -40,12 +40,12 @@ export default function HomePage() {
     return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   }, []);
 
-  const nextMatch = useMemo(
-    () => seasonMatches.find((m) => m.status === "Upcoming" && m.date >= todayIso) || null,
-    [seasonMatches, todayIso]
-  );
+  const nextMatch = useMemo(() => {
+    if (selectedSeason?.isCompleted) return null;
+    return seasonMatches.find((m) => m.status === "Upcoming" && m.date >= todayIso) || null;
+  }, [seasonMatches, todayIso, selectedSeason?.isCompleted]);
 
-  const isSeasonOver = !nextMatch && seasonMatches.length > 0;
+  const isSeasonOver = Boolean(selectedSeason?.isCompleted) || (!nextMatch && seasonMatches.length > 0);
 
   const latestResult = useMemo(() => {
     const finals = seasonMatches.filter((m) => m.status === "Final");

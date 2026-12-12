@@ -6,8 +6,15 @@ import { LocationAutocompleteInput } from "@/components/LocationAutocompleteInpu
 import { useTeam } from "@/context/TeamContext";
 
 export function SeasonsAndSettings() {
-  const { state, createSeason, setActiveSeason, updateSettings, resetDemoData, isDemoMode } =
-    useTeam();
+  const {
+    state,
+    createSeason,
+    setActiveSeason,
+    toggleSeasonCompleted,
+    updateSettings,
+    resetDemoData,
+    isDemoMode,
+  } = useTeam();
 
   const [newSeasonLabel, setNewSeasonLabel] = useState("");
   const [makeActive, setMakeActive] = useState(true);
@@ -85,25 +92,47 @@ export function SeasonsAndSettings() {
 
         <div className="mt-5 divide-y divide-zinc-100 dark:divide-zinc-800">
           {state.seasons.map((s) => (
-            <div key={s.id} className="flex items-center justify-between py-3">
+            <div
+              key={s.id}
+              className="flex flex-wrap items-center justify-between gap-3 py-3"
+            >
               <div>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">{s.label}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm font-bold text-zinc-900 dark:text-white">{s.label}</p>
+                  {s.isCompleted && (
+                    <span className="rounded-full bg-[#8B2331]/10 px-2 py-0.5 text-[10px] font-bold uppercase text-[#8B2331] dark:bg-[#8B2331]/30 dark:text-rose-200">
+                      Season Over
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs text-zinc-500">Created {s.createdAt}</p>
               </div>
-              {s.isActive ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Active Season
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setActiveSeason(s.id)}
-                  className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-[#8B2331] hover:text-[#8B2331] dark:border-zinc-700 dark:text-zinc-300"
-                >
-                  Set as Active
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-[#8B2331] dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(s.isCompleted)}
+                    onChange={(e) => toggleSeasonCompleted(s.id, e.target.checked)}
+                    className="h-3.5 w-3.5 rounded accent-[#8B2331]"
+                  />
+                  Season Over
+                </label>
+
+                {s.isActive ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active Season
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveSeason(s.id)}
+                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-[#8B2331] hover:text-[#8B2331] dark:border-zinc-700 dark:text-zinc-300"
+                  >
+                    Set as Active
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

@@ -67,6 +67,7 @@ interface TeamContextValue {
   // Season mutations (Super Admin)
   createSeason: (label: string, makeActive: boolean) => Promise<void>;
   setActiveSeason: (id: string) => Promise<void>;
+  toggleSeasonCompleted: (id: string, isCompleted: boolean) => Promise<void>;
   // Settings mutations (Super Admin)
   updateSettings: (updates: Partial<TeamSettings>) => Promise<void>;
   // Admin management (Super Admin)
@@ -88,6 +89,7 @@ function mapSeasonRow(r: Record<string, unknown>): Season {
     id: String(r.id),
     label: String(r.label),
     isActive: Boolean(r.is_active),
+    isCompleted: Boolean(r.is_completed),
     createdAt: String(r.created_at || "").slice(0, 10),
   };
 }
@@ -839,6 +841,22 @@ export function TeamProvider({ children }: { children: React.ReactNode }) {
     setSelectedSeasonId(id);
   };
 
+  const toggleSeasonCompleted = async (id: string, isCompleted: boolean) => {
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { error } = await supabase
+        .from("seasons")
+        .update({ is_completed: isCompleted })
+        .eq("id", id);
+      if (error) return;
+    }
+
+    setState((prev) => ({
+      ...prev,
+      seasons: prev.seasons.map((s) => (s.id === id ? { ...s, isCompleted } : s)),
+    }));
+  };
+
   const updateSettings = async (updates: Partial<TeamSettings>) => {
     const supabase = getSupabaseClient();
     if (supabase) {
@@ -971,6 +989,7 @@ export function TeamProvider({ children }: { children: React.ReactNode }) {
         deletePlayer,
         createSeason,
         setActiveSeason,
+        toggleSeasonCompleted,
         updateSettings,
         inviteAdmin,
         updateAdminRole,

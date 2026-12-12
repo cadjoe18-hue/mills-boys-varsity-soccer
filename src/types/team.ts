@@ -13,6 +13,7 @@ export interface Season {
   id: string;
   label: string; // e.g., "2026–27"
   isActive: boolean;
+  isCompleted?: boolean;
   createdAt: string;
 }
 

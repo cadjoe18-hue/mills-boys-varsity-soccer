@@ -15,6 +15,7 @@ export const INITIAL_TEAM_STATE: TeamState = {
       id: "season-2026-27",
       label: "2026–27",
       isActive: true,
+      isCompleted: false,
       createdAt: "2026-09-01",
     },
   ],

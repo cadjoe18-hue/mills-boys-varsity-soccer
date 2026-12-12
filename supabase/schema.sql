@@ -108,8 +108,11 @@ create table if not exists public.seasons (
   id uuid primary key default gen_random_uuid(),
   label text not null unique,
   is_active boolean not null default false,
+  is_completed boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+alter table public.seasons add column if not exists is_completed boolean not null default false;
 
 insert into public.seasons (label, is_active)
 values ('2026–27', true)
