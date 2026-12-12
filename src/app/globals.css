@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --team-maroon: #8B2331;
+  --team-maroon-dark: #6B1823;
+  --team-maroon-light: #A83242;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.bg-maroon {
+  background-color: var(--team-maroon);
+}
+
+.hover\:bg-maroon-dark:hover {
+  background-color: var(--team-maroon-dark);
+}
+
+.text-maroon {
+  color: var(--team-maroon);
+}
+
+.border-maroon {
+  border-color: var(--team-maroon);
+}
