@@ -30,8 +30,8 @@ export function SeasonsAndSettings() {
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault();
     updateSettings({
-      teamName: teamName.trim() || "Mills Boys Varsity Soccer",
-      schoolName: schoolName.trim() || "Mills High School",
+      teamName: teamName.trim() || "Millis Boys Varsity Soccer",
+      schoolName: schoolName.trim() || "Millis High School",
       subtitle: subtitle.trim(),
       primaryColor,
       homeFieldName: homeFieldName.trim(),

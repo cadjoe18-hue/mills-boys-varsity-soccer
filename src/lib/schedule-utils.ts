@@ -71,7 +71,7 @@ function escapeIcsText(text: string): string {
   return text.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
 }
 
-export function generateMatchesIcs(matches: Match[], teamName = "Mills Boys Varsity Soccer"): string {
+export function generateMatchesIcs(matches: Match[], teamName = "Millis Boys Varsity Soccer"): string {
   const events = matches.map((m) => {
     const start = formatIcsDateTime(m.date, m.time, 0);
     const end = formatIcsDateTime(m.date, m.time, 2);
@@ -87,7 +87,7 @@ export function generateMatchesIcs(matches: Match[], teamName = "Mills Boys Vars
 
     return [
       "BEGIN:VEVENT",
-      `UID:${m.id}@millsboyssoccer`,
+      `UID:${m.id}@millisboyssoccer`,
       `DTSTART:${start}`,
       `DTEND:${end}`,
       `SUMMARY:${escapeIcsText(summary)}`,
@@ -100,7 +100,7 @@ export function generateMatchesIcs(matches: Match[], teamName = "Mills Boys Vars
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Mills Boys Varsity Soccer//Schedule//EN",
+    "PRODID:-//Millis Boys Varsity Soccer//Schedule//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeIcsText(teamName)}`,
@@ -122,16 +122,16 @@ export function downloadIcsFile(content: string, filename: string): void {
 }
 
 export const SCHEDULE_CSV_TEMPLATE = `date,time,opponent,home_away,location,competition,status,mills_score,opponent_score,notes
-2027-01-12,16:00,San Mateo High,Home,Mills Varsity Field,League,Upcoming,,,Senior Night warm-up
-2027-01-15,15:30,Burlingame High,Away,Burlingame Stadium,League,Upcoming,,,Bus departs 2:15 PM
-2027-01-19,16:00,Aragon High,Home,Mills Varsity Field,League,Upcoming,,,`;
+2027-01-12,16:00,Norton High,Home,Millis High School,League,Upcoming,,,Senior Night warm-up
+2027-01-15,15:30,Medway High,Away,Medway High School,League,Upcoming,,,Bus departs 2:15 PM
+2027-01-19,16:00,Holliston High,Home,Millis High School,League,Upcoming,,,`;
 
 export function downloadCsvTemplate(): void {
   const blob = new Blob([SCHEDULE_CSV_TEMPLATE], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "mills-soccer-schedule-template.csv";
+  a.download = "millis-soccer-schedule-template.csv";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -235,7 +235,7 @@ export function parseScheduleCsv(csvText: string): ParsedCsvResult {
       time: (timeIdx >= 0 && cols[timeIdx]) || "16:00",
       opponent,
       homeAway,
-      location: (locationIdx >= 0 && cols[locationIdx]) || (homeAway === "Home" ? "Mills Varsity Field" : `${opponent} Field`),
+      location: (locationIdx >= 0 && cols[locationIdx]) || (homeAway === "Home" ? "Millis High School" : `${opponent} Field`),
       competition,
       status,
       millsScore,

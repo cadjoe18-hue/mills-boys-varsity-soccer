@@ -302,7 +302,7 @@ export function ScheduleManager() {
                 rows={4}
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
-                placeholder="date,time,opponent,home_away,location,competition&#10;2027-01-12,16:00,San Mateo High,Home,Mills Varsity Stadium,League"
+                placeholder="date,time,opponent,home_away,location,competition&#10;2027-01-12,16:00,Norton High,Home,Millis High School,League"
                 className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs outline-none focus:border-[#8B2331] dark:border-zinc-700 dark:bg-zinc-950"
               />
               <button
@@ -447,7 +447,7 @@ export function ScheduleManager() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-zinc-500">Mills</span>
+                    <span className="text-xs font-medium text-zinc-500">Millis</span>
                     <input
                       type="number"
                       min={0}
@@ -459,7 +459,7 @@ export function ScheduleManager() {
                           [m.id]: { ...draft, mills: e.target.value },
                         }))
                       }
-                      aria-label={`Mills score vs ${m.opponent}`}
+                      aria-label={`Millis score vs ${m.opponent}`}
                       className="w-14 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-center text-xs font-bold dark:border-zinc-700 dark:bg-zinc-950"
                     />
                     <span className="text-xs text-zinc-400">–</span>

@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mills Boys Varsity Soccer | Official Team Hub",
+  title: "Millis Boys Varsity Soccer | Official Team Hub",
   description:
-    "Schedules, match results, video highlights, and roster for Mills Boys Varsity Soccer.",
+    "Schedules, match results, video highlights, and roster for Millis Boys Varsity Soccer.",
   icons: {
     icon: "/mills-logo.png",
   },

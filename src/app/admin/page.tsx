@@ -96,7 +96,7 @@ export default function AdminPage() {
           </h1>
           <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
             You&apos;re signed in as <strong>{authEmail}</strong>, but this account hasn&apos;t been
-            added to the Mills Boys Varsity Soccer staff list yet.
+            added to the Millis Boys Varsity Soccer staff list yet.
           </p>
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
             Ask the Head Coach (Super Admin) to invite <strong>{authEmail}</strong> under{" "}
@@ -132,7 +132,7 @@ export default function AdminPage() {
                   : "Reset Password"}
               </h1>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                For Mills Boys Varsity Soccer coaches &amp; authorized captains
+                For Millis Boys Varsity Soccer coaches &amp; authorized captains
               </p>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function AdminPage() {
                 required
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                placeholder="coach@mills-soccer.org"
+                placeholder="coach@millis-soccer.org"
                 className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#8B2331] dark:border-zinc-700 dark:bg-zinc-950"
               />
             </div>

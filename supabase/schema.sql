@@ -92,13 +92,13 @@ grant execute on function public.claim_admin_access(text) to authenticated;
 -- 2. Team Settings
 create table if not exists public.team_settings (
   id int primary key default 1 check (id = 1),
-  team_name text not null default 'Mills Boys Varsity Soccer',
-  school_name text not null default 'Mills High School',
+  team_name text not null default 'Millis Boys Varsity Soccer',
+  school_name text not null default 'Millis High School',
   subtitle text not null default 'Official Team Hub — Schedules, Match Film & Highlights',
   primary_color text not null default '#8B2331',
   logo_url text not null default '/mills-logo.png',
-  home_field_name text not null default 'Mills Varsity Field',
-  home_field_address text not null default ''
+  home_field_name text not null default 'Millis High School',
+  home_field_address text not null default '245 Plain Street, Millis, MA 02054'
 );
 
 insert into public.team_settings (id) values (1) on conflict (id) do nothing;

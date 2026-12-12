@@ -43,7 +43,7 @@ export function Navbar() {
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white p-1 shadow-xs transition-transform group-hover:scale-105 dark:border-zinc-700">
             <img
               src={state.settings.logoUrl || "/mills-logo.png"}
-              alt="Mills Logo"
+              alt="Millis Logo"
               className="h-full w-full object-contain"
             />
           </div>

@@ -110,7 +110,7 @@ function cleanOpponentName(raw: string): string {
 
 export function parseHudlScheduleText(
   rawText: string,
-  defaultHomeField = "Mills Varsity Stadium"
+  defaultHomeField = "Millis High School"
 ): HudlParsedMatch[] {
   const lines = rawText
     .split(/\r?\n/)

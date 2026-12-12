@@ -16,7 +16,7 @@ export function Footer() {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800">
             <img
               src={state.settings.logoUrl || "/mills-logo.png"}
-              alt="Mills Logo"
+              alt="Millis Logo"
               className="h-full w-full object-contain"
             />
           </div>

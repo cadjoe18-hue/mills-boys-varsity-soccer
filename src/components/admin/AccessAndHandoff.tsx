@@ -162,7 +162,7 @@ export function AccessAndHandoff() {
           </h2>
         </div>
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Everything future Mills Boys Varsity Soccer coaches and captains need to run this site smoothly every season.
+          Everything future Millis Boys Varsity Soccer coaches and captains need to run this site smoothly every season.
         </p>
 
         <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -178,7 +178,7 @@ export function AccessAndHandoff() {
                 At the start of each season, invite new Varsity Captains as <strong>Editors</strong> and remove graduated seniors.
               </li>
               <li>
-                Keep the domain renewal (e.g., Namecheap/Cloudflare) and Vercel/Supabase accounts under a shared team email (like <code>millsboyssoccer@...</code>).
+                Keep the domain renewal (e.g., Namecheap/Cloudflare) and Vercel/Supabase accounts under a shared team email (like <code>millisboyssoccer@...</code>).
               </li>
             </ul>
           </div>

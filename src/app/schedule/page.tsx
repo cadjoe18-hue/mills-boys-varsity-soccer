@@ -60,7 +60,7 @@ export default function SchedulePage() {
     );
     downloadIcsFile(
       ics,
-      `mills-boys-varsity-soccer-${(selectedSeason?.label || "season").replace(/[^a-z0-9]+/gi, "-")}`
+      `millis-boys-varsity-soccer-${(selectedSeason?.label || "season").replace(/[^a-z0-9]+/gi, "-")}`
     );
   };
 
@@ -226,7 +226,7 @@ export default function SchedulePage() {
                       onClick={() =>
                         downloadIcsFile(
                           generateMatchesIcs([match], state.settings.teamName),
-                          `mills-vs-${match.opponent.toLowerCase().replace(/\s+/g, "-")}`
+                          `millis-vs-${match.opponent.toLowerCase().replace(/\s+/g, "-")}`
                         )
                       }
                       className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-[#8B2331] hover:text-[#8B2331] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"

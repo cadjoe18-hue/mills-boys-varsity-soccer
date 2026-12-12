@@ -64,7 +64,7 @@ export default function HomePage() {
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5 shadow-xl ring-4 ring-white/15 sm:h-24 sm:w-24">
               <img
                 src={state.settings.logoUrl || "/mills-logo.png"}
-                alt="Mills Logo"
+                alt="Millis Logo"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -193,7 +193,7 @@ export default function HomePage() {
                   onClick={() =>
                     downloadIcsFile(
                       generateMatchesIcs([nextMatch], state.settings.teamName),
-                      `mills-vs-${nextMatch.opponent.toLowerCase().replace(/\s+/g, "-")}`
+                      `millis-vs-${nextMatch.opponent.toLowerCase().replace(/\s+/g, "-")}`
                     )
                   }
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B2331] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6B1823]"
