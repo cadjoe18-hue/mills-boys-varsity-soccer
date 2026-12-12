@@ -34,10 +34,18 @@ export default function HomePage() {
 
   const record = useMemo(() => calculateRecord(seasonMatches), [seasonMatches]);
 
+  const todayIso = useMemo(() => {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }, []);
+
   const nextMatch = useMemo(
-    () => seasonMatches.find((m) => m.status === "Upcoming") || null,
-    [seasonMatches]
+    () => seasonMatches.find((m) => m.status === "Upcoming" && m.date >= todayIso) || null,
+    [seasonMatches, todayIso]
   );
+
+  const isSeasonOver = !nextMatch && seasonMatches.length > 0;
 
   const latestResult = useMemo(() => {
     const finals = seasonMatches.filter((m) => m.status === "Final");
@@ -133,19 +141,32 @@ export default function HomePage() {
       <div className="mx-auto max-w-6xl space-y-10 px-4 pt-8 sm:px-6">
         {/* Next Match & Latest Result */}
         <section className="grid gap-5 md:grid-cols-2">
-          {/* Next Match Card */}
+          {/* Next Match / Season Over Card */}
           <div className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8B2331] dark:text-rose-300">
-                  <Calendar className="h-3.5 w-3.5" />
-                  Next Match
+                  {isSeasonOver ? (
+                    <>
+                      <Trophy className="h-3.5 w-3.5" />
+                      Season Over
+                    </>
+                  ) : (
+                    <>
+                      <Calendar className="h-3.5 w-3.5" />
+                      Next Match
+                    </>
+                  )}
                 </span>
-                {nextMatch && (
+                {nextMatch ? (
                   <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                     {nextMatch.homeAway} · {nextMatch.competition}
                   </span>
-                )}
+                ) : isSeasonOver ? (
+                  <span className="rounded-full bg-[#8B2331]/10 px-2.5 py-0.5 text-xs font-semibold text-[#8B2331] dark:bg-[#8B2331]/30 dark:text-rose-200">
+                    {selectedSeason?.label} Final
+                  </span>
+                ) : null}
               </div>
 
               {nextMatch ? (
@@ -178,6 +199,22 @@ export default function HomePage() {
                     </p>
                   )}
                 </div>
+              ) : isSeasonOver ? (
+                <div className="mt-4">
+                  <h2 className="text-2xl font-extrabold text-zinc-900 dark:text-white">
+                    Season Over
+                  </h2>
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+                    The {selectedSeason?.label} varsity season has wrapped up with a{" "}
+                    <strong className="text-zinc-900 dark:text-white">
+                      {record.wins}-{record.losses}-{record.ties}
+                    </strong>{" "}
+                    recorded record across {seasonMatches.length} matches.
+                  </p>
+                  <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    Relive the season by browsing full match results and game film below.
+                  </p>
+                </div>
               ) : (
                 <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
                   No upcoming matches scheduled for {selectedSeason?.label}.
@@ -185,7 +222,7 @@ export default function HomePage() {
               )}
             </div>
 
-            {nextMatch && (
+            {nextMatch ? (
               <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
                 <button
                   type="button"
@@ -207,7 +244,23 @@ export default function HomePage() {
                   See all matches <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            )}
+            ) : isSeasonOver ? (
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                <Link
+                  href="/schedule"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B2331] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6B1823]"
+                >
+                  <Calendar className="h-3.5 w-3.5" />
+                  View Season Results
+                </Link>
+                <Link
+                  href="/clips"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-600 hover:text-[#8B2331] dark:text-zinc-300 dark:hover:text-rose-300"
+                >
+                  Watch Season Film <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ) : null}
           </div>
 
           {/* Latest Result Card */}
