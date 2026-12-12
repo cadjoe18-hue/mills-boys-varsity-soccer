@@ -341,7 +341,7 @@ export function ScheduleManager() {
                 <ul className="space-y-1 text-xs text-zinc-700 dark:text-zinc-300">
                   {csvPreview.map((m, i) => (
                     <li key={i}>
-                      {m.date} {m.time} · {m.homeAway} vs <strong>{m.opponent}</strong> ({m.location})
+                      {m.date} {m.time} · {m.homeAway} · Millis {m.homeAway === "Away" ? "@" : "vs"} <strong>{m.opponent}</strong> ({m.location})
                     </li>
                   ))}
                 </ul>
@@ -379,8 +379,7 @@ export function ScheduleManager() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-zinc-900 dark:text-white">
-                      {m.homeAway === "Away" ? "@ " : "vs "}
-                      {m.opponent}
+                      Millis {m.homeAway === "Away" ? "@" : "vs"} {m.opponent}
                     </p>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
                       <span>

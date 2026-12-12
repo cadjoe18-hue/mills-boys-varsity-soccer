@@ -156,7 +156,7 @@ export function VideoPlayerModal({ clip, onClose }: VideoPlayerModalProps) {
                   className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
                 >
                   <Calendar className="h-3.5 w-3.5 text-[#8B2331]" />
-                  {linkedMatch.homeAway === "Away" ? "@" : "vs"} {linkedMatch.opponent}
+                  Millis {linkedMatch.homeAway === "Away" ? "@" : "vs"} {linkedMatch.opponent}
                 </Link>
               )}
               {taggedPlayers.map((p) => (

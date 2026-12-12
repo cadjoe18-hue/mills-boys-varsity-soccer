@@ -178,8 +178,7 @@ export default function SchedulePage() {
                     </div>
 
                     <h2 className="mt-1 text-lg font-extrabold text-zinc-900 dark:text-white">
-                      {match.homeAway === "Away" ? "@ " : "vs "}
-                      {match.opponent}
+                      Millis {match.homeAway === "Away" ? "@" : "vs"} {match.opponent}
                     </h2>
 
                     <a

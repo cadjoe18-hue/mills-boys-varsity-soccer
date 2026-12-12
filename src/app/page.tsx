@@ -151,8 +151,7 @@ export default function HomePage() {
               {nextMatch ? (
                 <div className="mt-4">
                   <h2 className="text-2xl font-extrabold text-zinc-900 dark:text-white">
-                    {nextMatch.homeAway === "Away" ? "@ " : "vs "}
-                    {nextMatch.opponent}
+                    Millis {nextMatch.homeAway === "Away" ? "@" : "vs"} {nextMatch.opponent}
                   </h2>
                   <div className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
                     <p className="flex items-center gap-2">
@@ -242,8 +241,7 @@ export default function HomePage() {
                 <div className="mt-4">
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="text-2xl font-extrabold text-zinc-900 dark:text-white">
-                      {latestResult.homeAway === "Away" ? "@ " : "vs "}
-                      {latestResult.opponent}
+                      Millis {latestResult.homeAway === "Away" ? "@" : "vs"} {latestResult.opponent}
                     </h2>
                     <span className="text-3xl font-black tracking-tight text-[#8B2331] dark:text-rose-300">
                       {latestResult.millsScore} – {latestResult.opponentScore}
@@ -374,7 +372,11 @@ export default function HomePage() {
                         )}
                       </div>
                       <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                        <span>{match ? `vs ${match.opponent}` : formatMatchDate(clip.date)}</span>
+                        <span>
+                          {match
+                            ? `Millis ${match.homeAway === "Away" ? "@" : "vs"} ${match.opponent}`
+                            : formatMatchDate(clip.date)}
+                        </span>
                         <span className="font-medium">{getSourceLabel(clip.sourceType)}</span>
                       </div>
                     </div>

@@ -120,7 +120,7 @@ function ClipsContent() {
             <option value="">All Matches</option>
             {seasonMatches.map((m) => (
               <option key={m.id} value={m.id}>
-                {formatMatchDate(m.date)} · {m.homeAway === "Away" ? "@" : "vs"} {m.opponent}
+                {formatMatchDate(m.date)} · Millis {m.homeAway === "Away" ? "@" : "vs"} {m.opponent}
               </option>
             ))}
           </select>
@@ -241,7 +241,9 @@ function ClipsContent() {
                     <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1 truncate">
                         <Calendar className="h-3 w-3 shrink-0" />
-                        {match ? `vs ${match.opponent}` : formatMatchDate(clip.date)}
+                        {match
+                          ? `Millis ${match.homeAway === "Away" ? "@" : "vs"} ${match.opponent}`
+                          : formatMatchDate(clip.date)}
                       </span>
                       <span className="shrink-0 font-semibold">
                         {getSourceLabel(clip.sourceType)}

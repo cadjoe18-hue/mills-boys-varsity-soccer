@@ -240,7 +240,7 @@ export function ClipsManager() {
               <option value="">General / Not tied to a match</option>
               {seasonMatches.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {formatMatchDate(m.date)} · {m.homeAway === "Away" ? "@" : "vs"} {m.opponent}
+                  {formatMatchDate(m.date)} · Millis {m.homeAway === "Away" ? "@" : "vs"} {m.opponent}
                 </option>
               ))}
             </select>
