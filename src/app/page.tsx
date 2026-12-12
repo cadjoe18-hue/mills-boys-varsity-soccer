@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -34,15 +34,21 @@ export default function HomePage() {
 
   const record = useMemo(() => calculateRecord(seasonMatches), [seasonMatches]);
 
-  const todayIso = useMemo(() => {
+  const [todayIso, setTodayIso] = useState<string>("");
+
+  useEffect(() => {
     const now = new Date();
     const pad = (n: number) => String(n).padStart(2, "0");
-    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    setTodayIso(`${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`);
   }, []);
 
   const nextMatch = useMemo(() => {
     if (selectedSeason?.isCompleted) return null;
-    return seasonMatches.find((m) => m.status === "Upcoming" && m.date >= todayIso) || null;
+    return (
+      seasonMatches.find(
+        (m) => m.status === "Upcoming" && (!todayIso || m.date >= todayIso)
+      ) || null
+    );
   }, [seasonMatches, todayIso, selectedSeason?.isCompleted]);
 
   const isSeasonOver = Boolean(selectedSeason?.isCompleted) || (!nextMatch && seasonMatches.length > 0);
